@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title">
+  <title id="title">Database and system design preview</title>
+  <rect width="640" height="360" fill="#fff7ed"/>
+  <g fill="#fff" stroke="#dca96b" stroke-width="3">
+    <rect x="70" y="70" width="150" height="220" rx="14"/>
+    <rect x="245" y="70" width="150" height="220" rx="14"/>
+    <rect x="420" y="70" width="150" height="220" rx="14"/>
+  </g>
+  <g fill="#17325c" font-family="Arial" font-size="20" font-weight="700" text-anchor="middle">
+    <text x="145" y="120">USERS</text>
+    <text x="320" y="120">INVENTORY</text>
+    <text x="495" y="120">ORDERS</text>
+  </g>
+  <g stroke="#13a89e" stroke-width="8"><path d="M220 180h25M395 180h25"/></g>
+</svg>

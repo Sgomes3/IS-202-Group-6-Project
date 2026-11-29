@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title">
+  <title id="title">Cloud deployment architecture preview</title>
+  <rect width="640" height="360" fill="#edf7ff"/>
+  <rect x="45" y="55" width="550" height="250" rx="24" fill="#fff" stroke="#b8d5ee" stroke-width="3"/>
+  <rect x="85" y="105" width="150" height="150" rx="16" fill="#17325c"/>
+  <rect x="425" y="105" width="130" height="150" rx="16" fill="#13a89e"/>
+  <path d="M235 180h190" stroke="#567493" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="330" cy="180" r="26" fill="#f4bd82"/>
+  <text x="160" y="175" text-anchor="middle" fill="white" font-family="Arial" font-size="28" font-weight="700">Docker</text>
+  <text x="490" y="175" text-anchor="middle" fill="white" font-family="Arial" font-size="26" font-weight="700">Render</text>
+  <text x="320" y="280" text-anchor="middle" fill="#17325c" font-family="Arial" font-size="22" font-weight="700">CI/CD Cloud Deployment</text>
+</svg>

@@ -76,3 +76,14 @@ Add these stories to the linked GitHub Project board and update their status as 
 ## Submission Links
 - GitHub Repository: https://github.com/Sgomes3/IS-202-Group-6-Project.git
 - Project Board : https://github.com/users/achandu4/projects/2/views/1
+
+## Deliverable 4: Data Modeling and Starting Design
+
+Deliverable 4 documents the system's custom-development alternatives, selected cloud
+architecture, architecture trade-offs, hardware/software specifications, and expanded
+project plan.
+
+- [Deliverable 4 report](deliverable4-report.pdf)
+- [Deliverable 4 Word document](deliverable4-report.docx)
+- [Editable project report](TEAM_DELIVERABLE.md)
+- [System architecture diagram](system-architecture.svg)

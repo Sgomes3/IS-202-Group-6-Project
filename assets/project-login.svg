@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title">
+  <title id="title">Login system prototype preview</title>
+  <rect width="640" height="360" fill="#eefaf7"/>
+  <rect x="170" y="40" width="300" height="280" rx="22" fill="#fff" stroke="#a8dcd2" stroke-width="3"/>
+  <circle cx="320" cy="95" r="38" fill="#17325c"/>
+  <rect x="215" y="165" width="210" height="42" rx="8" fill="#edf2f7"/>
+  <rect x="215" y="220" width="210" height="42" rx="8" fill="#edf2f7"/>
+  <rect x="215" y="275" width="210" height="28" rx="8" fill="#13a89e"/>
+  <text x="320" y="140" text-anchor="middle" fill="#17325c" font-family="Arial" font-size="18" font-weight="700">Secure Login</text>
+</svg>
