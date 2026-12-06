@@ -87,3 +87,13 @@ project plan.
 - [Deliverable 4 Word document](deliverable4-report.docx)
 - [Editable project report](TEAM_DELIVERABLE.md)
 - [System architecture diagram](system-architecture.svg)
+
+## Deliverable 5: Closing
+
+The functional application includes a dashboard, product catalog, order entry form, order report,
+and inventory report. Data is persisted in the browser with local storage.
+
+- [Open the application](deliverable5.html)
+- [PDF report](Deliverable5_Report.pdf)
+- [Word report](Deliverable5_Report.docx)
+- [PowerPoint presentation](Deliverable5_Presentation.pptx)

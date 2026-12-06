@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deluxe Ball Kit | Operations Console</title>
+  <link rel="stylesheet" href="deliverable5.css">
+</head>
+<body>
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="deliverable5.html"><span>DB</span><strong>Ball Kit</strong></a>
+    <nav>
+      <button class="nav-link active" data-screen="dashboard">Dashboard</button>
+      <button class="nav-link" data-screen="catalog">Product Catalog</button>
+      <button class="nav-link" data-screen="entry">Order Entry</button>
+      <button class="nav-link" data-screen="orders">Order Report</button>
+      <button class="nav-link" data-screen="inventory">Inventory</button>
+    </nav>
+  </aside>
+
+  <main class="workspace">
+    <header class="topbar">
+      <div><p class="eyebrow">IS 202 / Group 6</p><h1 id="page-title">Dashboard</h1></div>
+      <button id="reset-demo" class="secondary" type="button">Reset demo data</button>
+    </header>
+
+    <section class="screen active" id="dashboard" aria-labelledby="page-title">
+      <div class="metrics">
+        <article><span>Products</span><strong id="metric-products">0</strong><small>Active catalog items</small></article>
+        <article><span>Customers</span><strong id="metric-customers">0</strong><small>Registered accounts</small></article>
+        <article><span>Orders</span><strong id="metric-orders">0</strong><small>All order statuses</small></article>
+        <article><span>Revenue</span><strong id="metric-revenue">$0</strong><small>Total order value</small></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel"><h2>Inventory health</h2><div id="inventory-health"></div></article>
+        <article class="panel"><h2>Recent orders</h2><div id="recent-orders"></div></article>
+      </div>
+    </section>
+
+    <section class="screen" id="catalog">
+      <div class="toolbar"><div><h2>Product Catalog</h2><p>Browse and search products matching the database product table.</p></div><button class="primary" type="button" data-go="entry">Create order</button></div>
+      <div class="filters"><label>Search<input id="catalog-search" type="search" placeholder="Product name or category"></label></div>
+      <div class="card-grid" id="catalog-grid"></div>
+    </section>
+
+    <section class="screen" id="entry">
+      <div class="toolbar"><div><h2>Order Entry</h2><p>Create a customer and order. Records are stored in this browser.</p></div></div>
+      <form id="order-form" class="form-layout">
+        <fieldset><legend>Customer</legend>
+          <label>First name<input name="firstName" required></label>
+          <label>Last name<input name="lastName" required></label>
+          <label>Email<input name="email" type="email" required></label>
+          <label>Phone<input name="phone" type="tel" placeholder="555-0000"></label>
+        </fieldset>
+        <fieldset><legend>Order</legend>
+          <label>Product<select name="productId" id="product-select" required></select></label>
+          <label>Quantity<input name="quantity" type="number" min="1" max="99" value="1" required></label>
+          <label>Status<select name="status"><option>Pending</option><option>Processing</option><option>Shipped</option><option>Delivered</option></select></label>
+          <div class="order-total"><span>Order total</span><strong id="order-total">$0.00</strong></div>
+          <button class="primary" type="submit">Submit order</button>
+        </fieldset>
+      </form>
+      <p id="form-message" class="form-message" role="status"></p>
+    </section>
+
+    <section class="screen" id="orders">
+      <div class="toolbar"><div><h2>Order Report</h2><p>Display all stored customer and order data.</p></div><button id="print-report" class="secondary" type="button">Print report</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Product</th><th>Qty</th><th>Total</th><th>Status</th><th>Date</th></tr></thead><tbody id="order-table"></tbody></table></div>
+    </section>
+
+    <section class="screen" id="inventory">
+      <div class="toolbar"><div><h2>Inventory</h2><p>Stock levels matched to product options and available quantities.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th></tr></thead><tbody id="inventory-table"></tbody></table></div>
+    </section>
+  </main>
+  <script src="deliverable5.js"></script>
+</body>
+</html>
