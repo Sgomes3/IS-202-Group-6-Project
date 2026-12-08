@@ -26,6 +26,7 @@ Deliverable 5 can also be opened directly at [`deliverable5.html`](deliverable5.
 | Deliverable 5 | [`deliverable5.html`](deliverable5.html), [`deliverable5.css`](deliverable5.css), [`deliverable5.js`](deliverable5.js), [`Deliverable5_Report.pdf`](Deliverable5_Report.pdf), [`Deliverable5_Report.docx`](Deliverable5_Report.docx), [`Deliverable5_Presentation.pptx`](Deliverable5_Presentation.pptx) | Inventory/order demo and its final report and presentation |
 | Deployment | [`Dockerfile`](Dockerfile), [`.github/workflows/docker.yml`](.github/workflows/docker.yml), [`.dockerignore`](.dockerignore) | NGINX container and GitHub Actions image publishing |
 | Other course files | [`IS202_Deliverable1.docx.pdf`](IS202_Deliverable1.docx.pdf), [`Lab_5_Agentic_Inventory_Solution.pdf`](Lab_5_Agentic_Inventory_Solution.pdf), [`users_story.md`](users_story.md) | Earlier submission, lab, and user-story material |
+| Team/reference files | [`Diagram.drawio (Abhi).drawio.png`](Diagram.drawio%20%28Abhi%29.drawio.png), [`Git.log`](Git.log), [`abhi_chandu.html`](abhi_chandu.html), [`chandana.html`](chandana.html), [`harsh_danayak.html`](harsh_danayak.html), [`Shruti_Gomes.html`](Shruti_Gomes.html), [`group_task5`](group_task5), [`user_story_abhi`](user_story_abhi) | Additional diagrams, team pages, and project reference files |
 
 ## Docker image publishing
 
