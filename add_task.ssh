@@ -1,0 +1,64 @@
+#!/bin/bash
+# Adds the Deliverable 4 stories to the GitHub Project board as draft items.
+# Board: https://github.com/users/achandu4/projects/2
+# Needs: gh CLI logged in with project scope ->  gh auth refresh -s project
+
+OWNER="achandu4"
+PROJECT_NUMBER=2
+
+add_task() {
+  local title="$1"
+  local body="$2"
+  gh project item-create "$PROJECT_NUMBER" --owner "$OWNER" --title "$title" --body "$body"
+  echo "Added: $title"
+}
+
+add_task "D4-1 Architecture decision" \
+"Compare custom-development alternatives and document the selected architecture.
+Acceptance: Matrix covers NFRs, trade-offs are explained, and decision is approved.
+Owner: Abhi Chandu | Priority: High"
+
+add_task "D4-2 Architecture diagram" \
+"Produce a complete system, network, security, API, data, and monitoring diagram.
+Acceptance: Diagram shows clients, edge, server, database, CI/CD, registry, security, and monitoring.
+Owner: Harsh Danayak | Priority: High"
+
+add_task "D4-3 Infrastructure specification" \
+"Document client, server, network, database, software, and programming specifications.
+Acceptance: Every tier has target versions and sizing.
+Owner: Chandana Malla | Priority: High"
+
+add_task "D4-4 Contact and meeting plan" \
+"Record contact details, bios, roles, and weekly meeting time.
+Acceptance: Team contact and all roles are complete and reviewed.
+Owner: Shruti Gomes | Priority: Medium"
+
+add_task "D4-5 Container hardening" \
+"Add health checks, non-root runtime, and deployment configuration where supported.
+Acceptance: Container rebuild succeeds and health endpoint responds.
+Owner: Harsh Danayak | Priority: High"
+
+add_task "D4-6 Authentication API" \
+"Replace demo credential logic with a backend authentication service.
+Acceptance: Invalid/valid credentials return correct API responses.
+Owner: Cheta Greg Obi | Priority: Medium"
+
+add_task "D4-7 Managed data tier" \
+"Configure encrypted PostgreSQL storage and migrations.
+Acceptance: Schema creates successfully and credentials remain secret.
+Owner: Chandana Malla | Priority: Medium"
+
+add_task "D4-8 CI/CD quality gates" \
+"Add test and image build checks before publishing.
+Acceptance: Pull requests report checks and only passing builds publish.
+Owner: Abhi Chandu | Priority: High"
+
+add_task "D4-9 Monitoring" \
+"Configure logs, metrics, uptime health checks, and alerts.
+Acceptance: Dashboards/alerts show a failed health check.
+Owner: Shruti Gomes | Priority: Medium"
+
+add_task "D4-10 Final verification" \
+"Run local and cloud verification and prepare submission PDF.
+Acceptance: PDF, Word document, diagram, and README links are present.
+Owner: Team | Priority: High"
