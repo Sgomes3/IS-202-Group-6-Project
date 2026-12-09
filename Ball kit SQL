@@ -1,0 +1,89 @@
+-- Deluxe Ball Kit Operations App - database script
+-- IS 202 Group 6
+-- Matches the data model and seed records in deliverable5.js
+-- Tested in SQLite; also runs in PostgreSQL.
+
+DROP TABLE IF EXISTS orders;
+DROP TABLE IF EXISTS products;
+DROP TABLE IF EXISTS customers;
+DROP TABLE IF EXISTS categories;
+
+-- 1. Tables
+
+CREATE TABLE categories (
+   category_id INTEGER PRIMARY KEY,
+   name        VARCHAR(50) NOT NULL UNIQUE
+);
+
+CREATE TABLE products (
+   product_id  INTEGER PRIMARY KEY,
+   category_id INTEGER NOT NULL
+               REFERENCES categories(category_id),
+   name        VARCHAR(80) NOT NULL,
+   description VARCHAR(255),
+   price       DECIMAL(8,2) NOT NULL CHECK (price >= 0),
+   stock       INTEGER       NOT NULL CHECK (stock >= 0)
+);
+
+CREATE TABLE customers (
+   customer_id INTEGER PRIMARY KEY,
+   first_name  VARCHAR(50)  NOT NULL,
+   last_name   VARCHAR(50)  NOT NULL,
+   email       VARCHAR(100) NOT NULL UNIQUE,
+   phone       VARCHAR(20)
+);
+
+CREATE TABLE orders (
+   order_id    INTEGER PRIMARY KEY,
+   customer_id INTEGER NOT NULL REFERENCES customers(customer_id),
+   product_id  INTEGER NOT NULL REFERENCES products(product_id),
+   quantity    INTEGER NOT NULL CHECK (quantity BETWEEN 1 AND 99),
+   total       DECIMAL(10,2) NOT NULL,
+   status      VARCHAR(20) NOT NULL CHECK (status IN
+               ('Pending','Processing','Shipped','Delivered')),
+   order_date  DATE NOT NULL
+);
+
+-- 2. Sample data (same seed records the app loads)
+
+INSERT INTO categories (category_id, name) VALUES
+(1, 'Sports Kits'),
+(2, 'Outdoor Games'),
+(3, 'Accessories');
+
+INSERT INTO products (product_id, category_id, name, description, price, stock) VALUES
+(1, 1, 'Deluxe Ball Kit',         'Premium multi-size sports playground ball package.', 35.00, 45),
+(2, 2, 'Hathaway Bocce Set',      'Heavy duty tournament-grade outdoor bocce set.',     91.00, 15),
+(3, 2, 'Official Tetherball Set', 'Metal base and regulation tetherball assembly.',     73.00,  8),
+(4, 3, 'Ball Pump and Needle',    'Compact portable pump for game equipment.',          18.00, 60),
+(5, 3, 'Equipment Carry Bag',     'Durable carry bag for ball kit storage.',            24.00, 32);
+
+INSERT INTO customers (customer_id, first_name, last_name, email, phone) VALUES
+(1, 'Abhi',   'Chandu', 'abhi@umbc.edu',   '555-0192'),
+(2, 'Shruti', 'Gomes',  'shruti@umbc.edu', '555-0143'),
+(3, 'Cheta',  'Obi',    'cheta@umbc.edu',  '555-0176');
+
+INSERT INTO orders (order_id, customer_id, product_id, quantity, total, status, order_date) VALUES
+(1001, 1, 1, 1, 35.00, 'Shipped',    '2026-11-28'),
+(1002, 2, 2, 1, 91.00, 'Processing', '2026-12-01'),
+(1003, 3, 3, 1, 73.00, 'Delivered',  '2026-12-03');
+
+-- 3. Report query (Order Report screen)
+
+SELECT o.order_id,
+       c.first_name || ' ' || c.last_name AS customer,
+       p.name AS product,
+       o.quantity,
+       o.total,
+       o.status,
+       o.order_date
+FROM orders o
+JOIN customers c ON c.customer_id = o.customer_id
+JOIN products  p ON p.product_id  = o.product_id
+ORDER BY o.order_id DESC;
+
+-- 4. Low-stock query (Inventory screen, threshold 10)
+
+SELECT name, stock
+FROM products
+WHERE stock < 10;
