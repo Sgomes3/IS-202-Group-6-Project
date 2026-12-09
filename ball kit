@@ -1,0 +1,178 @@
+
+
+- Add ballkit_schema.sql (4 tables, seed data, report and low-stock queries)
+- Restore /deliverable5.html as a redirect so the demo URL on the slides works
+- Check stock before saving a new customer so a rejected order adds nobody
+- Update README links and run instructions
+---
+ README.md                         |  6 ++-
+ deliverable5.html                 | 11 ++++
+ deliverables/5/ballkit_schema.sql | 89 +++++++++++++++++++++++++++++++
+ deliverables/5/deliverable5.js    |  4 +-
+ 4 files changed, 106 insertions(+), 4 deletions(-)
+ create mode 100644 deliverable5.html
+ create mode 100644 deliverables/5/ballkit_schema.sql
+
+diff --git a/README.md b/README.md
+index af7e450..2b899dd 100644
+--- a/README.md
++++ b/README.md
+@@ -13,7 +13,7 @@ docker run --rm -p 8080:80 --name is202-project is-202-group-6-project
+ 
+ Open [http://localhost:8080](http://localhost:8080). The login prototype is a separate page at [`login-prototype.html`](deliverables/2/login-prototype.html).
+ 
+-Deliverable 5 can also be opened directly at [`deliverable5.html`](deliverables/5/deliverable5.html). Its JavaScript stores demo data in the browser's local storage; it does not connect to a server-side database.
++Deliverable 5 (the Deluxe Ball Kit Operations App) opens at [http://localhost:8080/deliverable5.html](http://localhost:8080/deliverable5.html), which redirects to [`deliverables/5/deliverable5.html`](deliverables/5/deliverable5.html). Its JavaScript stores demo data in the browser's local storage; it does not connect to a server-side database yet. The planned database is defined in [`ballkit_schema.sql`](deliverables/5/ballkit_schema.sql) (4 tables, the same seed records the app loads, and the order report and low-stock queries; tested in SQLite).
+ 
+ ## Repository guide
+ 
+@@ -23,7 +23,7 @@ Deliverable 5 can also be opened directly at [`deliverable5.html`](deliverables/
+ | Task 2 | [`login-prototype.html`](deliverables/2/login-prototype.html), [`login_use_case_diagram.svg`](deliverables/2/login_use_case_diagram.svg) | Login prototype and use-case diagram |
+ | Task 3 | [`database-design.html`](deliverables/3/database-design.html) | Database table definitions and sample SQL data |
+ | Deliverable 4 | [`report (PDF)`](deliverables/4/deliverable4-report.pdf), [`report (Word)`](deliverables/4/deliverable4-report.docx), [`project plan`](deliverables/4/Deliverable4_Updated_Project_Plan.md), [`team deliverable`](deliverables/4/TEAM_DELIVERABLE.md), [`architecture (SVG)`](deliverables/4/system-architecture.svg), [`architecture (PNG)`](deliverables/4/system-architecture.png) | Data modeling, architecture, and project planning |
+-| Deliverable 5 | [`deliverable5.html`](deliverables/5/deliverable5.html), [`deliverable5.css`](deliverables/5/deliverable5.css), [`deliverable5.js`](deliverables/5/deliverable5.js), [`report (PDF)`](deliverables/5/Deliverable5_Report.pdf), [`report (Word)`](deliverables/5/Deliverable5_Report.docx), [`presentation`](deliverables/5/Deliverable5_Presentation.pptx) | Inventory/order demo and its final report and presentation |
++| Deliverable 5 | [`deliverable5.html`](deliverables/5/deliverable5.html), [`deliverable5.css`](deliverables/5/deliverable5.css), [`deliverable5.js`](deliverables/5/deliverable5.js), [`ballkit_schema.sql`](deliverables/5/ballkit_schema.sql), [`report (PDF)`](deliverables/5/Deliverable5_Report.pdf), [`report (Word)`](deliverables/5/Deliverable5_Report.docx), [`presentation`](deliverables/5/Deliverable5_Presentation.pptx) | Operations app, its database script, and its final report and presentation |
+ | Deployment | [`Dockerfile`](Dockerfile), [`.github/workflows/docker.yml`](.github/workflows/docker.yml), [`.dockerignore`](.dockerignore) | NGINX container and GitHub Actions image publishing |
+ | Other course files | [`Deliverable 1 (PDF)`](deliverables/1/IS202_Deliverable1.docx.pdf), [`Lab 5 (PDF)`](labs/5/Lab_5_Agentic_Inventory_Solution.pdf), [`users_story.md`](users_story.md) | Earlier submission, lab, and user-story material |
+ | Team/reference files | [`Diagram.drawio (Abhi).drawio.png`](Diagram.drawio%20%28Abhi%29.drawio.png), [`Git.log`](Git.log), [`abhi_chandu.html`](abhi_chandu.html), [`chandana.html`](chandana.html), [`harsh_danayak.html`](harsh_danayak.html), [`Shruti_Gomes.html`](Shruti_Gomes.html), [`group_task5`](group_task5), [`user_story_abhi`](user_story_abhi) | Additional diagrams, team pages, and project reference files |
+@@ -39,6 +39,8 @@ docker pull <dockerhub-username>/is-202-group-6-project:latest
+ docker run --rm -p 8080:80 <dockerhub-username>/is-202-group-6-project:latest
+ ```
+ 
++Then open [http://localhost:8080/deliverable5.html](http://localhost:8080/deliverable5.html). The team image is [`hdanayak/is-202-group-6-project`](https://hub.docker.com/r/hdanayak/is-202-group-6-project).
++
+ ## Team
+ 
+ - Abhi Chandu
+diff --git a/deliverable5.html b/deliverable5.html
+new file mode 100644
+index 0000000..e924a01
+--- /dev/null
++++ b/deliverable5.html
+@@ -0,0 +1,11 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++  <meta charset="utf-8">
++  <title>Deluxe Ball Kit Operations App</title>
++  <meta http-equiv="refresh" content="0; url=deliverables/5/deliverable5.html">
++</head>
++<body>
++  <p>Opening the app... <a href="deliverables/5/deliverable5.html">Click here if it does not open.</a></p>
++</body>
++</html>
+diff --git a/deliverables/5/ballkit_schema.sql b/deliverables/5/ballkit_schema.sql
+new file mode 100644
+index 0000000..9f0c745
+--- /dev/null
++++ b/deliverables/5/ballkit_schema.sql
+@@ -0,0 +1,89 @@
++-- Deluxe Ball Kit Operations App - database script
++-- IS 202 Group 6
++-- Matches the data model and seed records in deliverable5.js
++-- Tested in SQLite; also runs in PostgreSQL.
++
++DROP TABLE IF EXISTS orders;
++DROP TABLE IF EXISTS products;
++DROP TABLE IF EXISTS customers;
++DROP TABLE IF EXISTS categories;
++
++-- 1. Tables
++
++CREATE TABLE categories (
++   category_id INTEGER PRIMARY KEY,
++   name        VARCHAR(50) NOT NULL UNIQUE
++);
++
++CREATE TABLE products (
++   product_id  INTEGER PRIMARY KEY,
++   category_id INTEGER NOT NULL
++               REFERENCES categories(category_id),
++   name        VARCHAR(80) NOT NULL,
++   description VARCHAR(255),
++   price       DECIMAL(8,2) NOT NULL CHECK (price >= 0),
++   stock       INTEGER       NOT NULL CHECK (stock >= 0)
++);
++
++CREATE TABLE customers (
++   customer_id INTEGER PRIMARY KEY,
++   first_name  VARCHAR(50)  NOT NULL,
++   last_name   VARCHAR(50)  NOT NULL,
++   email       VARCHAR(100) NOT NULL UNIQUE,
++   phone       VARCHAR(20)
++);
++
++CREATE TABLE orders (
++   order_id    INTEGER PRIMARY KEY,
++   customer_id INTEGER NOT NULL REFERENCES customers(customer_id),
++   product_id  INTEGER NOT NULL REFERENCES products(product_id),
++   quantity    INTEGER NOT NULL CHECK (quantity BETWEEN 1 AND 99),
++   total       DECIMAL(10,2) NOT NULL,
++   status      VARCHAR(20) NOT NULL CHECK (status IN
++               ('Pending','Processing','Shipped','Delivered')),
++   order_date  DATE NOT NULL
++);
++
++-- 2. Sample data (same seed records the app loads)
++
++INSERT INTO categories (category_id, name) VALUES
++(1, 'Sports Kits'),
++(2, 'Outdoor Games'),
++(3, 'Accessories');
++
++INSERT INTO products (product_id, category_id, name, description, price, stock) VALUES
++(1, 1, 'Deluxe Ball Kit',         'Premium multi-size sports playground ball package.', 35.00, 45),
++(2, 2, 'Hathaway Bocce Set',      'Heavy duty tournament-grade outdoor bocce set.',     91.00, 15),
++(3, 2, 'Official Tetherball Set', 'Metal base and regulation tetherball assembly.',     73.00,  8),
++(4, 3, 'Ball Pump and Needle',    'Compact portable pump for game equipment.',          18.00, 60),
++(5, 3, 'Equipment Carry Bag',     'Durable carry bag for ball kit storage.',            24.00, 32);
++
++INSERT INTO customers (customer_id, first_name, last_name, email, phone) VALUES
++(1, 'Abhi',   'Chandu', 'abhi@umbc.edu',   '555-0192'),
++(2, 'Shruti', 'Gomes',  'shruti@umbc.edu', '555-0143'),
++(3, 'Cheta',  'Obi',    'cheta@umbc.edu',  '555-0176');
++
++INSERT INTO orders (order_id, customer_id, product_id, quantity, total, status, order_date) VALUES
++(1001, 1, 1, 1, 35.00, 'Shipped',    '2026-11-28'),
++(1002, 2, 2, 1, 91.00, 'Processing', '2026-12-01'),
++(1003, 3, 3, 1, 73.00, 'Delivered',  '2026-12-03');
++
++-- 3. Report query (Order Report screen)
++
++SELECT o.order_id,
++       c.first_name || ' ' || c.last_name AS customer,
++       p.name AS product,
++       o.quantity,
++       o.total,
++       o.status,
++       o.order_date
++FROM orders o
++JOIN customers c ON c.customer_id = o.customer_id
++JOIN products  p ON p.product_id  = o.product_id
++ORDER BY o.order_id DESC;
++
++-- 4. Low-stock query (Inventory screen, threshold 10)
++
++SELECT name, stock
++FROM products
++WHERE stock < 10;
+diff --git a/deliverables/5/deliverable5.js b/deliverables/5/deliverable5.js
+index 448cf47..efccbb4 100644
+--- a/deliverables/5/deliverable5.js
++++ b/deliverables/5/deliverable5.js
+@@ -87,11 +87,11 @@ document.getElementById("order-form").addEventListener("submit",event=>{
+   const form=event.currentTarget;
+   const values=new FormData(form);
+   const email=values.get("email").trim();
+-  let customer=data.customers.find(c=>c.email.toLowerCase()===email.toLowerCase());
+-  if(!customer){customer={id:data.customers.length?Math.max(...data.customers.map(c=>c.id))+1:1,firstName:values.get("firstName").trim(),lastName:values.get("lastName").trim(),email,phone:values.get("phone").trim()};data.customers.push(customer)}
+   const product=data.products.find(p=>p.id===Number(values.get("productId")));
+   const quantity=Number(values.get("quantity"));
+   if(quantity>product.stock){document.getElementById("form-message").textContent=`Only ${product.stock} units are available.`;return}
++  let customer=data.customers.find(c=>c.email.toLowerCase()===email.toLowerCase());
++  if(!customer){customer={id:data.customers.length?Math.max(...data.customers.map(c=>c.id))+1:1,firstName:values.get("firstName").trim(),lastName:values.get("lastName").trim(),email,phone:values.get("phone").trim()};data.customers.push(customer)}
+   const order={id:data.orders.length?Math.max(...data.orders.map(o=>o.id))+1:1001,customerId:customer.id,productId:product.id,quantity,total:product.price*quantity,status:values.get("status"),date:new Date().toISOString().slice(0,10)};
+   data.orders.push(order);product.stock-=quantity;saveData();renderAll();form.reset();renderProductSelect();document.getElementById("form-message").textContent=`Order #${order.id} submitted for ${customer.firstName} ${customer.lastName}.`;
+ });
+-- 
+2.43.0
